@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Babyyy 💗</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Comic Sans MS',cursive;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(
+135deg,
+#ffdbe8,
+#ffcfe2,
+#ffe4ef
+);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* HEART RAIN */
+
+.heart{
+position:absolute;
+top:-50px;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+/* CARD */
+
+.page{
+position:absolute;
+width:600px;
+height:760px;
+
+background:rgba(255,255,255,.25);
+
+backdrop-filter:blur(20px);
+
+border-radius:40px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+box-shadow:
+0 0 30px rgba(255,255,255,.8);
+
+transition:1s;
+}
+
+#page2{
+transform:translateX(150%);
+}
+
+/* EMOJI */
+
+.emoji{
+font-size:170px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-12px);
+}
+}
+
+/* TITLE */
+
+.title{
+font-size:75px;
+font-weight:bold;
+
+color:#ff71ab;
+
+text-shadow:
+0 0 10px white,
+0 0 20px white;
+}
+
+/* BUTTON */
+
+.btn{
+
+margin-top:35px;
+
+padding:22px 90px;
+
+border:none;
+
+border-radius:999px;
+
+font-size:38px;
+
+cursor:pointer;
+
+color:white;
+
+background:
+linear-gradient(
+180deg,
+#ff95c6,
+#ff5ea7
+);
+
+box-shadow:
+0 10px 30px rgba(255,94,167,.5);
+
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.click{
+margin-top:15px;
+font-size:20px;
+color:#ff71ab;
+}
+
+/* PAGE 2 */
+
+.glow-heart{
+
+font-size:70px;
+
+margin-bottom:20px;
+
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.15);
+}
+}
+
+.cloud{
+
+width:470px;
+
+padding:50px;
+
+background:
+rgba(255,255,255,.75);
+
+border-radius:70px;
+
+text-align:center;
+
+font-size:35px;
+
+line-height:1.8;
+
+color:#ff6da8;
+
+box-shadow:
+0 0 25px white,
+0 0 50px rgba(255,255,255,.8);
+
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+from{
+box-shadow:
+0 0 20px white;
+}
+
+to{
+box-shadow:
+0 0 40px white,
+0 0 80px #ffd4e7;
+}
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:absolute;
+color:white;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.2;
+transform:scale(.5);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="page1" class="page">
+
+<div class="emoji">🥺</div>
+
+<div class="title">babyyyyyy</div>
+
+<button class="btn" onclick="openLove()">
+sorry 💗
+</button>
+
+<div class="click">
+click me pls 🥺
+</div>
+
+</div>
+
+<div id="page2" class="page">
+
+<div class="glow-heart">
+💖
+</div>
+
+<div class="cloud">
+babyy i loveeee uuuu 💗<br>
+sorrry myy loveee 🥺<br>
+i loveee uuuuu 💕<br>
+cutuuuuu 🥰
+</div>
+
+</div>
+
+<script>
+
+function openLove(){
+
+document.getElementById("page1")
+.style.transform="translateX(-150%)";
+
+document.getElementById("page2")
+.style.transform="translateX(0)";
+}
+
+/* HEART SHOWER */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML=[
+"💗","💕","💖","💘","💞"
+][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(15+Math.random()*30)+"px";
+
+heart.style.animationDuration=
+(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,120);
+
+/* SPARKLES */
+
+function sparkle(){
+
+const star=document.createElement("div");
+
+star.classList.add("sparkle");
+
+star.innerHTML="✨";
+
+star.style.left=
+Math.random()*100+"vw";
+
+star.style.top=
+Math.random()*100+"vh";
+
+star.style.fontSize=
+(10+Math.random()*20)+"px";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},3000);
+}
+
+setInterval(sparkle,250);
+
+</script>
+
+</body>
+</html>
